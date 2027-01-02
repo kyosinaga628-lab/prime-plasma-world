@@ -4,6 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 入口のサイトの /seismic-world で開くための基準。手元(localhost)では外し、古い写し(GitHub Pages)からは正しい住所へ移る -->
+    <base href="/seismic-world/">
+    <script>
+        if (location.hostname.endsWith('.github.io')) location.replace('https://prime-plasma-world-1yze.vercel.app/');
+        else if (/^(localhost|127\.)/.test(location.hostname)) document.querySelector('base').remove();
+    </script>
     <title>SEISMIC WORLD - 世界の地震可視化マップ | Global Earthquake Visualization</title>
 
     <!-- SEO Meta Tags -->
@@ -13,11 +19,10 @@
         content="地震, 世界, 地震マップ, 地震可視化, 世界の地震, 地震データ, マグニチュード, USGS, earthquake, global, seismic map, visualization, world">
     <meta name="author" content="SEISMIC WORLD">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://prime-plasma-world-1yze.vercel.app/">
+    <link rel="canonical" href="/seismic-world">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://prime-plasma-world-1yze.vercel.app/">
     <meta property="og:title" content="SEISMIC WORLD - 世界の地震可視化マップ">
     <meta property="og:description"
         content="世界中で発生した地震を地図上にアニメーションで可視化。マグニチュード別に色分けして表示します。">
@@ -31,7 +36,6 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://prime-plasma-world-1yze.vercel.app/">
     <meta name="twitter:title" content="SEISMIC WORLD - 世界の地震可視化マップ">
     <meta name="twitter:description"
         content="世界中で発生した地震を地図上にアニメーションで可視化。">
@@ -55,7 +59,6 @@
         "name": "SEISMIC WORLD",
         "alternateName": "世界の地震可視化マップ",
         "description": "世界中で発生した地震を地図上でアニメーション表示するインタラクティブな地図アプリケーション",
-        "url": "https://prime-plasma-world-1yze.vercel.app/",
         "inLanguage": "ja",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web Browser",

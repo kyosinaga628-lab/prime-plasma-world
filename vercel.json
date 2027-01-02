@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/seismic-world",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/seismic-world/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

@@ -76,12 +76,12 @@ window.startTutorial = function () {
 };
 
 window.checkFirstVisit = function () {
-    const hasSeenTutorial = localStorage.getItem('seismic_tutorial_seen');
+    const hasSeenTutorial = localStorage.getItem('seismic_world_tutorial_seen');
     if (!hasSeenTutorial) {
         // Delay slightly to ensure map is loaded
         setTimeout(() => {
             window.startTutorial();
-            localStorage.setItem('seismic_tutorial_seen', 'true');
+            localStorage.setItem('seismic_world_tutorial_seen', 'true');
         }, 1500);
     }
 };
