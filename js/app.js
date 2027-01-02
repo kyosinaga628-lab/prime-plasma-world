@@ -130,7 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function formatDateTime(timestamp) {
         const d = new Date(timestamp);
         return {
-            date: d.toISOString().split('T')[0],
+            // Local date, to match the local time below (toISOString gives the UTC date)
+            date: [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'),
             time: d.toTimeString().split(' ')[0].substring(0, 5)
         };
     }

@@ -8,7 +8,7 @@ SEISMIC WORLD ("Seismic JP" in the README) is a static, client-side web app that
 
 Live site (production, Vercel — auto-deploys on push to `main`): https://prime-plasma-world-1yze.vercel.app/
 All canonical/OGP/sitemap URLs point to this Vercel domain. (The `deploy.yml` GitHub Pages workflow still exists but is not the canonical site.)
-Sister site for Japan only: SEISMIC JP (https://prime-plasma.vercel.app/, separate repo `prime-plasma`). The two sites share one design: `css/style.css` is the same file in both repos except for the two fixes at its end (legend position on small screens, slider track color), and the UI copy is Japanese in both. This site keeps its own speeds (0.1x–5x) and has no relief-map button.
+Sister site for Japan only: SEISMIC JP (https://prime-plasma.vercel.app/, separate repo `prime-plasma`). The two sites share one design: `css/style.css` is the same file in both repos, and the UI copy is Japanese in both. This site keeps its own speeds (0.1x–5x) and has no relief-map button.
 
 ## Commands
 
