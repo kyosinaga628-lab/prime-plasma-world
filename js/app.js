@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         yearTabsScroll: document.getElementById('year-tabs-scroll'),
         loadingOverlay: document.getElementById('loading-overlay'),
         tutorialToggle: document.getElementById('tutorial-toggle'),
-        speedSelect: document.getElementById('speed-select')
+        speedBtns: document.querySelectorAll('.speed-btn')
     };
 
     // ====== YEAR TABS ======
@@ -39,8 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Build the tabs at runtime so a new year never needs a manual HTML edit
     function buildYearTabs() {
         const tabs = [
-            { year: '1month', label: 'Last Month' },
-            { year: 'latest', label: 'Last Year' }
+            { year: '1month', label: '直近1か月' },
+            { year: 'latest', label: '直近1年' }
         ];
         for (let y = new Date().getFullYear(); y >= ARCHIVE_START_YEAR; y--) {
             tabs.push({ year: String(y), label: String(y) });
@@ -94,11 +94,11 @@ document.addEventListener('DOMContentLoaded', () => {
         attributionControl: false
     }).setView([20, 0], 2);
 
-    // --- Base Map Layer (Esri World Dark Gray) ---
-    // CARTO now requires an API key for anonymous use and bakes an
-    // "API KEY REQUIRED" watermark into the tiles, so switch to Esri's
-    // key-free Dark Gray Canvas for the dark, global-coverage basemap.
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    // --- Base Map Layer (Esri World Light Gray) ---
+    // Same basemap as SEISMIC JP. CARTO now requires an API key for anonymous
+    // use and bakes an "API KEY REQUIRED" watermark into the tiles, so use
+    // Esri's key-free Light Gray Canvas.
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
         attribution: '&copy; <a href="https://www.esri.com/" target="_blank">Esri</a>, HERE, Garmin, &copy; OpenStreetMap contributors',
         maxZoom: 18,
         maxNativeZoom: 16, // upscale past z16 instead of going blank
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Label Layer (Esri) ---
     // Place labels, which CARTO baked into its tiles, as a separate overlay
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 18,
         maxNativeZoom: 16,
         zIndex: 2
@@ -214,8 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadYear(year) {
         state.currentYear = year;
         state.isPlaying = false;
-        state.playbackSpeed = 1.0;
-        if (els.speedSelect) els.speedSelect.value = "1.0";
+        setSpeed(1);
         updateControls();
 
         clearAllMarkers();
@@ -238,7 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error(`Failed to load ${year} data:`, err);
                 hideLoading();
 
-                alert(`Failed to load ${year} data.\nData file may not exist.`);
+                const tab = els.yearTabsScroll.querySelector(`.year-tab[data-year="${year}"]`);
+                alert(`「${tab ? tab.textContent : year}」のデータを読み込めませんでした。\nデータファイルが存在しない可能性があります。`);
 
                 els.eventCount.innerText = '0';
                 els.maxMag.innerText = '0.0';
@@ -291,11 +291,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // Year tab listener (tabs are generated dynamically, so delegate from the parent)
             els.yearTabsScroll.addEventListener('click', handleYearTabClick);
 
-            if (els.speedSelect) {
-                els.speedSelect.addEventListener('change', (e) => {
-                    state.playbackSpeed = parseFloat(e.target.value);
-                });
-            }
+            els.speedBtns.forEach(btn => {
+                btn.addEventListener('click', () => setSpeed(parseFloat(btn.dataset.speed)));
+            });
 
             requestAnimationFrame(animate);
 
@@ -326,6 +324,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.eventIndex < 0) state.eventIndex = state.data.length;
         updateControls();
         renderMapState();
+    }
+
+    // Keep the highlighted button in step with the actual playback speed
+    function setSpeed(speed) {
+        state.playbackSpeed = speed;
+        els.speedBtns.forEach(btn => {
+            btn.classList.toggle('active', parseFloat(btn.dataset.speed) === speed);
+        });
     }
 
     // ====== ANIMATION ======

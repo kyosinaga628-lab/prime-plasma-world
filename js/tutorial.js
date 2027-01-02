@@ -30,7 +30,7 @@ window.initTutorial = function () {
                 element: '#map',
                 popover: {
                     title: 'マップ表示エリア',
-                    description: '世界中で発生した地震が円として描画されます。<br>・<span style="color:#00a8cc">青</span>: M4.5-5 (中規模)<br>・<span style="color:#ff9900">黄</span>: M5-6 (強震)<br>・<span style="color:#e51c23">赤</span>: M6+ (大地震)'
+                    description: '世界中で発生した地震が円として描画されます。<br>・<span style="color:#00a8cc">青</span>: M4.5-5 (小規模)<br>・<span style="color:#ff9900">オレンジ</span>: M5-6 (中規模)<br>・<span style="color:#e51c23">赤</span>: M6+ (大規模)'
                 }
             },
             {
@@ -54,7 +54,6 @@ window.initTutorial = function () {
                     description: '表示中の期間内の地震総数と、最大マグニチュードが表示されます。'
                 }
             },
-
             {
                 element: '#tutorial-toggle',
                 popover: {

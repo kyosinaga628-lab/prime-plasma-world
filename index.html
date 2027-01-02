@@ -101,14 +101,14 @@
             <div class="header-row">
                 <h1>SEISMIC <span class="highlight">WORLD</span></h1>
                 <div class="header-actions">
-                    <button id="info-toggle" class="icon-btn" aria-label="Info" title="About this site">
+                    <button id="info-toggle" class="icon-btn" aria-label="情報" title="このサイトについて">
                         <svg viewBox="0 0 24 24" width="20" height="20">
                             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
                             <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" stroke-width="2" />
                             <circle cx="12" cy="7" r="1.5" fill="currentColor" />
                         </svg>
                     </button>
-                    <button id="tutorial-toggle" class="icon-btn" aria-label="Tutorial" title="How to use">
+                    <button id="tutorial-toggle" class="icon-btn" aria-label="チュートリアル" title="使い方ガイド">
                         <svg viewBox="0 0 24 24" width="20" height="20">
                             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
                             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" fill="none" stroke="currentColor"
@@ -130,53 +130,53 @@
             </div>
 
             <!-- Info Panel -->
-            <div id="info-panel" class="info-panel">
+            <div id="info-panel" class="info-panel collapsed">
                 <div class="info-header">
-                    <h3>About This Visualization</h3>
+                    <h3>このビジュアライゼーションについて</h3>
                 </div>
 
                 <div class="info-section">
-                    <h4>Circle Size</h4>
-                    <p>Circle size scales <strong>exponentially</strong> with magnitude (M).<br>
-                        Formula: <code>size = 1.8<sup>M</sup> × 3</code><br>
-                        M7 appears ~3x larger than M5.</p>
+                    <h4>円の大きさ</h4>
+                    <p>円の大きさはマグニチュード (M) に基づいて<strong>指数関数的</strong>に変化します。<br>
+                        計算式: <code>size = 1.8<sup>M</sup> × 3</code><br>
+                        M7はM5の約3倍の大きさで表示されます。</p>
                 </div>
 
                 <div class="info-section">
-                    <h4>Color Meaning</h4>
+                    <h4>色の意味</h4>
                     <p>
-                        <span class="color-dot cyan"></span> Cyan: M4.5-5 (Moderate)<br>
-                        <span class="color-dot yellow"></span> Yellow: M5-6 (Strong)<br>
-                        <span class="color-dot red"></span> Red: M6+ (Major)
+                        <span class="color-dot cyan"></span> 青: M4.5〜5 (小規模)<br>
+                        <span class="color-dot yellow"></span> オレンジ: M5〜6 (中規模)<br>
+                        <span class="color-dot red"></span> 赤: M6以上 (大規模)
                     </p>
                 </div>
 
                 <div class="info-section">
-                    <h4>Sound</h4>
-                    <p>Sound plays when earthquakes occur.<br>
-                        <strong>Volume</strong>: Louder for higher magnitude<br>
-                        <strong>Pitch</strong>: Lower for higher magnitude
+                    <h4>音声</h4>
+                    <p>各地震発生時に音が鳴ります。<br>
+                        <strong>音量</strong>: マグニチュードが大きいほど大きい<br>
+                        <strong>音程</strong>: マグニチュードが大きいほど低い
                     </p>
                 </div>
 
                 <div class="info-section">
-                    <h4>Data Source</h4>
+                    <h4>データソース</h4>
                     <p><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a><br>
-                        Coverage: Worldwide<br>
-                        Minimum Magnitude: M4.5+<br>
-                        Update: Daily</p>
-                    <p>Map Tiles: <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a></p>
+                        対象地域: 全世界 (M4.5以上)<br>
+                        期間: 直近1か月、直近1年、2011年以降の各年<br>
+                        更新: 毎日</p>
+                    <p>地図タイル: <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a></p>
                 </div>
 
                 <div class="info-section">
-                    <h4>関連サイト / Related</h4>
-                    <p><a href="/" target="_blank" rel="noopener">enepen</a>
+                    <h4>関連サイト</h4>
+                    <p><a href="/" target="_blank" rel="noopener">トップページ</a>
                         : エネルギー・金融・データ可視化のツール集<br>
                         <a href="/seismic-jp" target="_blank" rel="noopener">SEISMIC JP</a>
                         : 日本の地震可視化マップ</p>
                 </div>
 
-                <button id="info-close" class="info-close-btn-bottom">Close</button>
+                <button id="info-close" class="info-close-btn-bottom">閉じる</button>
             </div>
         </div>
 
@@ -206,13 +206,13 @@
                     </svg>
                 </button>
                 <input type="range" id="timeline-slider" aria-label="タイムライン" min="0" max="100" value="0" step="0.1">
-                <select id="speed-select" class="speed-select" title="Playback Speed">
-                    <option value="0.1">0.1x</option>
-                    <option value="0.5">0.5x</option>
-                    <option value="1.0" selected>1.0x</option>
-                    <option value="2.0">2.0x</option>
-                    <option value="5.0">5.0x</option>
-                </select>
+                <div class="speed-controls" id="speed-controls" role="group" aria-label="再生速度">
+                    <button class="speed-btn" data-speed="0.1">0.1x</button>
+                    <button class="speed-btn" data-speed="0.5">0.5x</button>
+                    <button class="speed-btn active" data-speed="1">1x</button>
+                    <button class="speed-btn" data-speed="2">2x</button>
+                    <button class="speed-btn" data-speed="5">5x</button>
+                </div>
             </div>
         </div>
 
